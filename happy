@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday Amma</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: linear-gradient(135deg, #FFF0F5 0%, #FFC0CB 50%, #FFE4E1 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Confetti */
+        .confetti {
+            position: fixed;
+            width: 0.8vw;
+            height: 0.8vw;
+            min-width: 6px;
+            min-height: 6px;
+            max-width: 12px;
+            max-height: 12px;
+            background: #FFD700;
+            animation: confetti-fall linear infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main Container */
+        .container {
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 5vw 4vw;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 8vw 4vw;
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.3) 0%, rgba(255, 218, 185, 0.3) 100%);
+            border-radius: 5vw;
+            margin-bottom: 5vw;
+            position: relative;
+            box-shadow: 0 1vw 4vw rgba(136, 14, 79, 0.1);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+
+        .hero:hover {
+            transform: translateY(-0.5vw);
+        }
+
+        .hero::before {
+            content: '🌸';
+            position: absolute;
+            top: -2vw;
+            left: 10%;
+            font-size: 5vw;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '🌺';
+            position: absolute;
+            top: -2vw;
+            right: 10%;
+            font-size: 5vw;
+            animation: float 3s ease-in-out infinite;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-1.5vw);
+            }
+        }
+
+        .happy-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            color: #D81B60;
+            margin-bottom: 1vw;
+            letter-spacing: 0.1em;
+            text-shadow: 2px 2px 4px rgba(216, 27, 96, 0.2);
+        }
+
+        .birthday-text {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 700;
+            color: #880E4F;
+            margin-bottom: 2vw;
+            text-shadow: 2px 2px 8px rgba(136, 14, 79, 0.2);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.02);
+            }
+        }
+
+        .name-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3rem, 10vw, 6rem);
+            color: #C2185B;
+            margin-bottom: 3vw;
+            text-shadow: 2px 2px 6px rgba(194, 24, 91, 0.3);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.8;
+            }
+        }
+
+        .decoration-line {
+            width: 30%;
+            max-width: 200px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #FFD700, transparent);
+            margin: 2vw auto;
+            position: relative;
+        }
+
+        .decoration-line::before,
+        .decoration-line::after {
+            content: '✨';
+            position: absolute;
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            top: -0.8vw;
+        }
+
+        .decoration-line::before {
+            left: -2vw;
+        }
+
+        .decoration-line::after {
+            right: -2vw;
+        }
+
+        .emoji-container {
+            font-size: clamp(2rem, 6vw, 4rem);
+            margin-top: 2vw;
+        }
+
+        /* Message Card */
+        .message-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 4vw;
+            padding: 6vw 5vw;
+            margin: 5vw 0;
+            box-shadow: 0 1.5vw 5vw rgba(136, 14, 79, 0.15);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .message-card:hover {
+            transform: scale(1.02);
+        }
+
+        .message-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #F48FB1, #FFD700, #F48FB1);
+        }
+
+        .message-card::after {
+            content: '🎂';
+            position: absolute;
+            bottom: 2vw;
+            right: 3vw;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            opacity: 0.2;
+        }
+
+        .message-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 4.5vw, 2.5rem);
+            color: #880E4F;
+            margin-bottom: 4vw;
+            text-align: center;
+            position: relative;
+            padding-right: 0;
+        }
+
+        .message-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background: #FFD700;
+            margin: 2vw auto 0;
+        }
+
+        .message-text {
+            font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+            line-height: 1.8;
+            color: #424242;
+            text-align: center;
+            margin-bottom: 3vw;
+        }
+
+        .message-text .highlight {
+            color: #C2185B;
+            font-weight: 600;
+            font-size: clamp(1rem, 2.8vw, 1.3rem);
+        }
+
+        /* Feature Cards */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: clamp(1rem, 3vw, 1.5rem);
+            margin: 5vw 0;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 3vw;
+            padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1rem, 3vw, 2rem);
+            text-align: center;
+            box-shadow: 0 1vw 3vw rgba(136, 14, 79, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-0.5vw) scale(1.05);
+            box-shadow: 0 1.5vw 4vw rgba(136, 14, 79, 0.2);
+        }
+
+        .feature-card:active {
+            transform: translateY(-0.3vw) scale(1.03);
+        }
+
+        .feature-icon {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            margin-bottom: 1.5vw;
+            display: block;
+        }
+
+        .feature-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1rem, 2.8vw, 1.4rem);
+            color: #880E4F;
+            margin-bottom: 1vw;
+        }
+
+        .feature-text {
+            font-size: clamp(0.75rem, 2vw, 1rem);
+            color: #616161;
+            line-height: 1.6;
+        }
+
+        /* Wish Card */
+        .wish-card {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(248, 187, 208, 0.2) 100%);
+            border-radius: 4vw;
+            padding: clamp(2rem, 5vw, 3rem);
+            margin: 5vw 0;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 1vw 4vw rgba(136, 14, 79, 0.1);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .wish-card:hover {
+            transform: scale(1.02);
+        }
+
+        .wish-card::before {
+            content: '💝';
+            position: absolute;
+            top: -2vw;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: clamp(2rem, 5vw, 3rem);
+            background: white;
+            border-radius: 50%;
+            padding: 1vw;
+        }
+
+        .wish-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(1.5rem, 4.5vw, 2.5rem);
+            color: #880E4F;
+            margin-top: 3vw;
+            line-height: 1.4;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 5vw 3vw;
+            margin-top: 5vw;
+            cursor: pointer;
+        }
+
+        .footer-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(1.25rem, 3.5vw, 2rem);
+            color: #C2185B;
+            margin-bottom: 1.5vw;
+        }
+
+        .footer-hearts {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        /* Floating hearts */
+        .floating-heart {
+            position: fixed;
+            font-size: clamp(1.25rem, 3vw, 2rem);
+            animation: float-up 4s ease-in-out infinite;
+            z-index: 1;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Extra Large Screens (4K, 2560px+) */
+        @media (min-width: 2560px) {
+            .container {
+                max-width: 2400px;
+                padding: 3vw 4vw;
+            }
+
+            .hero {
+                padding: 5vw 3vw;
+            }
+
+            .message-card {
+                padding: 4vw 3vw;
+            }
+        }
+
+        /* Large Desktop (1920px - 2559px) */
+        @media (min-width: 1920px) and (max-width: 2559px) {
+            .container {
+                max-width: 1800px;
+            }
+        }
+
+        /* Desktop (1200px - 1919px) */
+        @media (min-width: 1200px) and (max-width: 1919px) {
+            .container {
+                max-width: 1200px;
+            }
+        }
+
+        /* Tablet Landscape (1024px - 1199px) */
+        @media (min-width: 1024px) and (max-width: 1199px) {
+            .container {
+                max-width: 960px;
+            }
+        }
+
+        /* Tablet Portrait (768px - 1023px) */
+        @media (min-width: 768px) and (max-width: 1023px) {
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Mobile Landscape / Small Tablet (600px - 767px) */
+        @media (min-width: 600px) and (max-width: 767px) {
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Mobile Portrait (320px - 599px) */
+        @media (min-width: 320px) and (max-width: 599px) {
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .hero::before,
+            .hero::after {
+                font-size: 6vw;
+            }
+        }
+
+        /* Very Small Screens (< 320px) */
+        @media (max-width: 319px) {
+            html {
+                font-size: 14px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Landscape Orientation Adjustments */
+        @media (orientation: landscape) and (max-height: 500px) {
+            .hero {
+                padding: 4vw 3vw;
+            }
+
+            .message-card {
+                padding: 4vw 3vw;
+            }
+        }
+
+        /* High DPI / Retina Displays */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            body {
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .confetti,
+            .floating-heart {
+                display: none;
+            }
+
+            body {
+                background: white;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Confetti Elements -->
+    <div class="confetti" style="left: 10%; animation-duration: 3s; animation-delay: 0s; background: #FFD700;"></div>
+    <div class="confetti" style="left: 20%; animation-duration: 4s; animation-delay: 0.5s; background: #F48FB1;"></div>
+    <div class="confetti" style="left: 30%; animation-duration: 3.5s; animation-delay: 1s; background: #FFD700;"></div>
+    <div class="confetti" style="left: 40%; animation-duration: 4.5s; animation-delay: 1.5s; background: #F48FB1;"></div>
+    <div class="confetti" style="left: 50%; animation-duration: 3s; animation-delay: 2s; background: #FFD700;"></div>
+    <div class="confetti" style="left: 60%; animation-duration: 4s; animation-delay: 2.5s; background: #F48FB1;"></div>
+    <div class="confetti" style="left: 70%; animation-duration: 3.5s; animation-delay: 3s; background: #FFD700;"></div>
+    <div class="confetti" style="left: 80%; animation-duration: 4.5s; animation-delay: 3.5s; background: #F48FB1;"></div>
+    <div class="confetti" style="left: 90%; animation-duration: 3s; animation-delay: 4s; background: #FFD700;"></div>
+
+    <!-- Floating Hearts -->
+    <div class="floating-heart" style="left: 5%; animation-delay: 0s;">💝</div>
+    <div class="floating-heart" style="left: 25%; animation-delay: 1s;">💖</div>
+    <div class="floating-heart" style="left: 45%; animation-delay: 2s;">💝</div>
+    <div class="floating-heart" style="left: 65%; animation-delay: 3s;">💖</div>
+    <div class="floating-heart" style="left: 85%; animation-delay: 4s;">💝</div>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero" id="heroSection" onclick="playSound('hero')">
+            <div class="happy-text">✨ Happy ✨</div>
+            <div class="birthday-text">Birthday</div>
+            <div class="decoration-line"></div>
+            <div class="name-text">Amma</div>
+            <div class="emoji-container">🎈🎉🎂</div>
+        </div>
+
+        <!-- Message Card -->
+        <div class="message-card" onclick="playSound('card')">
+            <h2 class="message-title">A Special Day for my superwoman</h2>
+            <p class="message-text">
+                <span class="highlight">Happy birthday amma!</span> Wishing you a day as beautiful as your heart. 
+                Your love, kindness, and warmth light up our lives every single day. 
+                May this birthday bring you all the joy and happiness you deserve! 💖
+            </p>
+            <p class="message-text">
+                Thank you for being our guiding star, our biggest supporter, and our best friend. 
+                You make every day brighter with your beautiful smile and loving heart.
+            </p>
+        </div>
+
+        <!-- Feature Cards -->
+        <div class="features">
+            <div class="feature-card" onclick="playSound('feature')">
+                <span class="feature-icon">🌟</span>
+                <h3 class="feature-title">My First Hero</h3>
+                <p class="feature-text">You taught me everything I know</p>
+            </div>
+            <div class="feature-card" onclick="playSound('feature')">
+                <span class="feature-icon">🌺</span>
+                <h3 class="feature-title">Heart of Gold</h3>
+                <p class="feature-text">Your kindness touches everyone around you</p>
+            </div>
+            <div class="feature-card" onclick="playSound('feature')">
+                <span class="feature-icon">💝</span>
+                <h3 class="feature-title">Best Friend</h3>
+                <p class="feature-text">Always there when I need you most</p>
+            </div>
+            <div class="feature-card" onclick="playSound('feature')">
+                <span class="feature-icon">🎁</span>
+                <h3 class="feature-title">My Inspiration</h3>
+                <p class="feature-text">You make me want to be better every day</p>
+            </div>
+        </div>
+
+        <!-- Wish Card -->
+        <div class="wish-card" onclick="playSound('wish')">
+            <p class="wish-text">
+                Wishing you a day filled with love, laughter, and all your favorite things! 
+                May all your dreams come true! ✨
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer" onclick="playSound('hearts')">
+            <p class="footer-text">With all our love</p>
+            <div class="footer-hearts">💖💖💖</div>
+        </div>
+    </div>
+
+    <script>
+        // Audio context for generating sounds
+        let audioContext;
+        let backgroundMusicInterval = null;
+
+        // Initialize audio context
+        function initAudio() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        // Complete Happy Birthday melody
+        const birthdayMelody = [
+            // "Happy birthday to you"
+            { freq: 262, duration: 0.3 },  // C4
+            { freq: 262, duration: 0.3 },  // C4
+            { freq: 294, duration: 0.6 },  // D4
+            { freq: 262, duration: 0.6 },  // C4
+            { freq: 349, duration: 0.6 },  // F4
+            { freq: 330, duration: 1.2 },  // E4
+            
+            // "Happy birthday to you"
+            { freq: 262, duration: 0.3 },  // C4
+            { freq: 262, duration: 0.3 },  // C4
+            { freq: 294, duration: 0.6 },  // D4
+            { freq: 262, duration: 0.6 },  // C4
+            { freq: 392, duration: 0.6 },  // G4
+            { freq: 349, duration: 1.2 },  // F4
+            
+            // "Happy birthday dear Amma"
+            { freq: 262, duration: 0.3 },  // C4
+            { freq: 262, duration: 0.3 },  // C4
+            { freq: 523, duration: 0.6 },  // C5
+            { freq: 440, duration: 0.6 },  // A4
+            { freq: 349, duration: 0.6 },  // F4
+            { freq: 330, duration: 0.6 },  // E4
+            { freq: 294, duration: 1.2 },  // D4
+            
+            // "Happy birthday to you"
+            { freq: 466, duration: 0.3 },  // Bb4
+            { freq: 466, duration: 0.3 },  // Bb4
+            { freq: 440, duration: 0.6 },  // A4
+            { freq: 349, duration: 0.6 },  // F4
+            { freq: 392, duration: 0.6 },  // G4
+            { freq: 349, duration: 1.5 },  // F4
+        ];
+
+        // Play birthday melody
+        function playBirthdayMelody() {
+            if (!audioContext) return;
+            
+            let startTime = audioContext.currentTime;
+            
+            birthdayMelody.forEach(note => {
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(note.freq, startTime);
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0.25, startTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, startTime + note.duration * 0.95);
+                
+                oscillator.start(startTime);
+                oscillator.stop(startTime + note.duration);
+                
+                startTime += note.duration;
+            });
+            
+            // Return total duration for loop timing
+            return startTime - audioContext.currentTime;
+        }
+
+        // Start continuous background music loop
+        function startBackgroundMusicLoop() {
+            initAudio();
+            
+            // Play immediately
+            const melodyDuration = playBirthdayMelody();
+            
+            // Set interval to replay the melody
+            backgroundMusicInterval = setInterval(() => {
+                if (audioContext) {
+                    playBirthdayMelody();
+                }
+            }, melodyDuration * 1000 + 500); // Add 500ms pause between loops
+        }
+
+        // Play different sounds based on interaction - now very subtle and non-intrusive
+        function playSound(type) {
+            if (!audioContext) return;
+            
+            const now = audioContext.currentTime;
+            
+            switch(type) {
+                case 'hero':
+                    // Very gentle soft chime - no melody overlap
+                    playGentleChime();
+                    break;
+                case 'card':
+                    // Soft short chime
+                    playGentleChime();
+                    break;
+                case 'feature':
+                    // Quick tiny sparkle
+                    playTinySparkle();
+                    break;
+                case 'wish':
+                    // Gentle bell
+                    playGentleBell();
+                    break;
+                case 'hearts':
+                    // Soft heartbeat
+                    playSoftHeartbeat();
+                    break;
+            }
+        }
+
+        // Play very gentle chime (very short and soft)
+        function playGentleChime() {
+            const now = audioContext.currentTime;
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.setValueAtTime(800, now);
+            oscillator.type = 'sine';
+            
+            gainNode.gain.setValueAtTime(0.08, now);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+            
+            oscillator.start(now);
+            oscillator.stop(now + 0.1);
+        }
+
+        // Play tiny sparkle (very short)
+        function playTinySparkle() {
+            const now = audioContext.currentTime;
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.type = 'sine';
+            oscillator.frequency.setValueAtTime(1000, now);
+            oscillator.frequency.exponentialRampToValueAtTime(1200, now + 0.05);
+            
+            gainNode.gain.setValueAtTime(0.06, now);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+            
+            oscillator.start(now);
+            oscillator.stop(now + 0.08);
+        }
+
+        // Play gentle bell (shorter and softer)
+        function playGentleBell() {
+            const frequencies = [523.25, 659.25]; // C5, E5
+            
+            frequencies.forEach((freq, index) => {
+                const now = audioContext.currentTime;
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(freq, now + index * 0.08);
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0.1, now + index * 0.08);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, now + index * 0.08 + 0.2);
+                
+                oscillator.start(now + index * 0.08);
+                oscillator.stop(now + index * 0.08 + 0.2);
+            });
+        }
+
+        // Play soft heartbeat (quieter)
+        function playSoftHeartbeat() {
+            const now = audioContext.currentTime;
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.setValueAtTime(60, now);
+            oscillator.type = 'sine';
+            
+            gainNode.gain.setValueAtTime(0.1, now);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+            
+            oscillator.start(now);
+            oscillator.stop(now + 0.08);
+        }
+
+        // Create confetti dynamically based on screen size
+        function createConfetti() {
+            const colors = ['#FFD700', '#F48FB1', '#FFC0CB', '#FFE4E1'];
+            const screenWidth = window.innerWidth;
+            const numConfetti = screenWidth < 600 ? 15 : screenWidth < 1024 ? 20 : 25;
+            
+            for (let i = 0; i < numConfetti; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                confetti.style.animationDelay = (Math.random() * 5) + 's';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                document.body.appendChild(confetti);
+            }
+        }
+
+        // Initialize on page load
+        window.addEventListener('load', () => {
+            // Create confetti
+            createConfetti();
+            
+            // Start background music automatically
+            startBackgroundMusicLoop();
+        });
+
+        // Handle window resize for dynamic adjustments
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                // Remove old confetti
+                const oldConfetti = document.querySelectorAll('.confetti');
+                oldConfetti.forEach(c => c.remove());
+                
+                // Create new confetti for new screen size
+                createConfetti();
+            }, 250);
+        });
+
+        // Add occasional very soft sparkle sounds
+        setInterval(() => {
+            if (audioContext && Math.random() > 0.8) {
+                const now = audioContext.currentTime;
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(1000 + Math.random() * 500, now);
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0.02, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+                
+                oscillator.start(now);
+                oscillator.stop(now + 0.08);
+            }
+        }, 3000);
+    </script>
+</body>
+</html>
